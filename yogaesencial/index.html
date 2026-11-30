@@ -342,45 +342,7 @@ a{color:inherit}
 
 <section class="banda" data-b="6"><div class="wrap"><p class="it" style="margin:0" data-e="14">Marzo a agosto · 2027</p><div class="loto"><svg viewBox="0 0 48 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M24 4c5 5 6 13 0 22-6-9-5-17 0-22z"/><path d="M24 26c-3-7-9-11-15-11 0 7 6 11 15 11z"/><path d="M24 26c3-7 9-11 15-11 0 7-6 11-15 11z"/><path d="M24 27c-6 1-14 0-20-5 4-1 9 0 13 2"/><path d="M24 27c6 1 14 0 20-5-4-1-9 0-13 2"/></svg></div><p class="it" style="margin:0" data-e="15">Martes · 19 a 21 hs</p><span class="sep" aria-hidden="true"></span><p class="it" style="margin:0" data-e="16">En vivo + grabadas</p></div></section>
 
-<section class="sec" data-b="7"><div class="wrap lado angosto">
-<div class="foto"><img src="../assets/ye-namaste.webp" alt="Piku Montiel en Malasana con las manos en namaste" style="object-position:50% 40%" loading="lazy" data-e="17"></div>
-<div><h2 class="h2" data-e="18">Una formación a tu ritmo.</h2>
-<p data-e="19">Seis meses de cursada online, un tema por mes, con clases en vivo los martes de 19 a 21 hs y prácticas regulares de Hatha Yoga online todas las semanas. Todas las clases quedan grabadas, así que podés verlas cuando quieras. Incluye material de estudio descargable, acompañamiento por WhatsApp y un encuentro de supervisión y entrega de diploma al finalizar la cursada.</p>
-<ul class="incluye" data-b="18"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-e="20">Acceso de por vida</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-e="21">Material de estudio</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-e="22">Comunidad y acompañamiento</span></li></ul>
-<p class="pagos-tit" data-e="111">Formas de pago</p>
-<div class="hoy" id="precioHoy">
-  <div class="hoy-cab"><span class="hoy-tag" data-e="99">VALOR de preinscripción - 2026</span><span class="hoy-hasta" id="hoyHasta" data-e="100">Vale hasta el 31 de diciembre</span></div>
-  <div class="precios hoy-p">
-    <div class="p dest"><span class="pl" data-e="112">Transferencia · 1 pago</span><b data-e="23">$680.000</b><span class="ps" data-e="113">El mejor precio</span></div>
-    <div class="p"><span class="pl" data-e="114">3 cuotas de</span><b data-e="24">$259.077</b><span class="ps" data-e="115">con Mercado Pago</span></div>
-    <div class="p"><span class="pl" data-e="116">6 cuotas de</span><b data-e="25">$148.667</b><span class="ps" data-e="117">con Mercado Pago</span></div>
-  </div>
-  <p class="hoy-ahorro" id="hoyAhorro" data-e="101">Inscribiéndote antes del 31 de diciembre ahorrás $160.000 frente al valor de marzo.</p>
-</div>
-<a class="btn" href="inscripcion/" style="width:100%;margin-top:14px" data-e="110">Inscribirme ahora</a>
-<div class="tramos">
-  <p class="tramos-tit" data-e="102">VALORES DE INSCRIPCIÓN - 2027</p>
-  <div class="tramo" data-desde="2027-01-01"><span class="tq" data-e="103">Enero y febrero</span><span class="tv"><b data-e="104">$760.000</b><small data-e="105">3 de $280.000 · 6 de $160.500</small></span></div>
-  <div class="tramo" data-desde="2027-03-01"><span class="tq" data-e="106">Desde marzo</span><span class="tv"><b data-e="107">$840.000</b><small data-e="108">3 de $302.000 · 6 de $173.300</small></span></div>
-  <p class="tramos-nota" data-e="109"><span style="display:block;text-align:center"><br></span></p>
-</div>
-<p class="temas" style="font-size:16px" data-e="26"><b data-e="118">Al finalizar la cursada podés optar por participar del encuentro presencial y del retiro: el valor y la fecha de los mismos son a definir</b></p>
-<script>/* el bloque grande muestra siempre el precio vigente: al pasar cada fecha, toma el valor del tramo siguiente */
-(function(){ try{
-  const hoy=new Date(), T=[...document.querySelectorAll('.tramo')].filter(x=>new Date(x.dataset.desde+'T00:00:00-03:00')<=hoy);
-  if(!T.length) return; const v=T[T.length-1], sig=v.nextElementSibling&&v.nextElementSibling.classList.contains('tramo')?v.nextElementSibling:null;
-  const tot=v.querySelector('.tv b').textContent, cu=v.querySelector('.tv small').textContent.match(/\$[\d.]+/g)||[];
-  const P=document.querySelectorAll('.hoy-p .p b'); P[0].textContent=tot; if(cu[0]) P[1].textContent=cu[0]; if(cu[1]) P[2].textContent=cu[1];
-  document.querySelector('.hoy-tag').textContent='Precio vigente';
-  const meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-  if(sig){ const d=new Date(new Date(sig.dataset.desde+'T00:00:00-03:00')-864e5); document.getElementById('hoyHasta').textContent='Vale hasta el '+d.getDate()+' de '+meses[d.getMonth()];
-    document.getElementById('hoyAhorro').textContent='Desde el 1 de '+meses[new Date(sig.dataset.desde+'T12:00:00').getMonth()]+' pasa a '+sig.querySelector('.tv b').textContent+'.'; }
-  else { document.getElementById('hoyHasta').textContent=''; document.getElementById('hoyAhorro').textContent=''; }
-  T.forEach(x=>x.remove()); if(!document.querySelector('.tramo')) document.querySelector('.tramos').remove();
-}catch(e){} })();
-</script>
-<p class="linea-txt lila" data-e="27"></p></div>
-</div></section>
+<section class="sec" data-b="7"><div class="wrap lado angosto"><div class="foto"><img src="../assets/ye-namaste.webp" alt="Piku Montiel en Malasana con las manos en namaste" style="object-position:50% 40%" loading="lazy" data-e="17"></div><div><h2 class="h2" data-e="18">Una formación a tu ritmo.</h2><p data-e="19">Seis meses de cursada online, un tema por mes, con clases en vivo los martes de 19 a 21 hs y prácticas regulares de Hatha Yoga online todas las semanas. Todas las clases quedan grabadas, así que podés verlas cuando quieras. Incluye material de estudio descargable, acompañamiento por WhatsApp y un encuentro de supervisión y entrega de diploma al finalizar la cursada.</p><ul class="incluye" data-b="18"><li><svg></svg><span data-e="20">Acceso de por vida</span></li><li><svg></svg><span data-e="21">Material de estudio</span></li><li><svg></svg><span data-e="22">Comunidad y acompañamiento</span></li></ul><p class="pagos-tit" data-e="111">Formas de pago</p><div class="hoy" id="precioHoy"><div class="hoy-cab"><span class="hoy-tag" data-e="99">VALOR de preinscripción - 2026</span><span class="hoy-hasta" id="hoyHasta" data-e="100">Vale hasta el 31 de diciembre</span></div><div class="precios hoy-p"><div class="p dest"><span class="pl" data-e="112">Transferencia · 1 pago</span><b data-e="23">$680.000</b><span class="ps" data-e="113">El mejor precio</span></div><div class="p"><span class="pl" data-e="114">3 cuotas de</span><b data-e="24">$259.077</b><span class="ps" data-e="115">con Mercado Pago</span></div><div class="p"><span class="pl" data-e="116">6 cuotas de</span><b data-e="25">$148.667</b><span class="ps" data-e="117">con Mercado Pago</span></div></div><p class="hoy-ahorro" id="hoyAhorro" data-e="101">Inscribiéndote antes del 31 de diciembre ahorrás $160.000 frente al valor de marzo.</p></div><a class="btn" href="inscripcion/" style="width:100%;margin-top:14px" data-e="110">Inscribirme ahora</a><div class="tramos"><p class="tramos-tit" data-e="102">VALORES DE INSCRIPCIÓN - 2027</p><div class="tramo" data-desde="2027-01-01"><span class="tq" data-e="103">Enero y febrero</span><span class="tv"><b data-e="104">$760.000</b><small data-e="105">3 de $280.000 · 6 de $160.500</small></span></div><p class="tramos-nota" data-e="109"><span style="display:block;text-align:center"><br></span></p></div><p class="temas" style="font-size:16px" data-e="26"><b data-e="118">Al finalizar la cursada podés optar por participar del encuentro presencial y del retiro: el valor y la fecha de los mismos son a definir</b></p><p class="linea-txt lila" data-e="27"></p></div></div></section>
 
 <section class="sec" style="padding-top:0" data-b="8"><div class="wrap"><h2 class="h2" data-e="28">Plan de estudio.</h2><ol class="plan" data-b="9">
 <li data-e="29"><span>Marzo</span>Historia y filosofía del Yoga</li>
@@ -416,7 +378,7 @@ a{color:inherit}
 </main>
 <footer class="pie" data-b="15"><div class="wrap">
 <div><a href="../"><img src="../assets/logo.webp" alt="Piku Yoga" width="52" height="52" data-e="85"></a><p class="lema" data-e="86">Práctica · Formación · Profundización · Creatividad · Comunidad</p></div>
-<div><h4 data-e="87">Propuestas</h4><ul data-b="16"><li><a href="../yogaesencial/" data-e="88">Instructorado en Yoga Esencial</a></li><li><a href="../posgrado/" data-e="89">Posgrado en Yoga Esencial</a></li><li><a href="../yoganidra/" data-e="90">Curso de Yoga Nidra</a></li><li><a href="../pedagogia/">Curso de Pedagogía · Diciembre</a></li><li><a href="../mentorias.html" data-e="91">Mentorías creativas</a></li><li><a href="../grupo-de-estudio.html" data-e="92">Grupo de estudio</a></li><li><a href="../clases-de-hatha-yoga.html" data-e="93">Clases de Hatha Yoga</a></li><li><a href="../retiros.html" data-e="94">Retiros y experiencias</a></li></ul></div>
+<div><h4 data-e="87">Propuestas</h4><ul data-b="16"><li><a href="../yogaesencial/" data-e="88">Instructorado en Yoga Esencial</a></li><li><a href="../posgrado/" data-e="89">Posgrado en Yoga Esencial</a></li><li><a href="../yoganidra/" data-e="90">Curso de Yoga Nidra</a></li><li><a href="../pedagogia/" data-e="122">Curso de Pedagogía · Diciembre</a></li><li><a href="../mentorias.html" data-e="91">Mentorías creativas</a></li><li><a href="../grupo-de-estudio.html" data-e="92">Grupo de estudio</a></li><li><a href="../clases-de-hatha-yoga.html" data-e="93">Clases de Hatha Yoga</a></li><li><a href="../retiros.html" data-e="94">Retiros y experiencias</a></li></ul></div>
 <div><h4 data-e="95">Contacto</h4><ul data-b="17"><li><a href="https://wa.me/5491154641985?text=Hola%20Piku%21%20Quiero%20hacerte%20una%20consulta" target="_blank" rel="noopener" data-e="96">WhatsApp +54 9 11 5464-1985</a></li><li><a href="https://www.instagram.com/piku.yoga/" target="_blank" rel="noopener" data-e="97">Instagram @piku.yoga</a></li></ul></div>
 <p class="fin" data-e="98">© Piku Yoga · Piku Montiel · pikuyoga.com</p></div></footer>
 <script>
