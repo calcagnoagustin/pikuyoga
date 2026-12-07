@@ -432,9 +432,9 @@ function pintar(){
 }
 document.querySelectorAll('.op').forEach(b=>b.onclick=()=>{ M=b.dataset.m; pintar(); });
 document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{ const v=$(b.dataset.cp).textContent; if(v===pend) return; navigator.clipboard&&navigator.clipboard.writeText(v); b.textContent='Copiado'; setTimeout(()=>b.textContent='Copiar',1500); });
-$('mpLink').addEventListener('click',()=>{ try{ fbq('track','InitiateCheckout',{value:monto(M),currency:'ARS',content_name:'Instructorado Yoga Esencial 2027',content_ids:['yogaesencial'],content_type:'product'}); }catch(e){} });
+$('mpLink').addEventListener('click',()=>{ try{ pikuEv('InitiateCheckout',{value:monto(M),currency:'ARS',content_name:'Instructorado Yoga Esencial 2027',content_ids:['yogaesencial'],content_type:'product'}); }catch(e){} });
 pintar();
-try{ fbq('track','InitiateCheckout',{value:T.t,currency:'ARS',content_name:'Instructorado Yoga Esencial 2027',content_ids:['yogaesencial'],content_type:'product'}); }catch(e){}
+try{ pikuEv('InitiateCheckout',{value:T.t,currency:'ARS',content_name:'Instructorado Yoga Esencial 2027',content_ids:['yogaesencial'],content_type:'product'}); }catch(e){}
 const SB='https://fdrxsjphlvvwwknnrjtx.supabase.co/rest/v1/rpc/piku_inscripcion_crear', K='sb_publishable_kT7McM9Dt7xP44IlFotsLA_8-b8q_17';
 $('f').addEventListener('submit',async e=>{
   e.preventDefault(); const d=Object.fromEntries(new FormData($('f'))); $('err').textContent='';
@@ -442,7 +442,7 @@ $('f').addEventListener('submit',async e=>{
   const b=$('enviar'); b.disabled=true; b.textContent='Enviando…';
   let r=null; try{ r=await fetch(SB,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_nombre:d.nombre,p_email:d.email,p_whatsapp:d.whatsapp,p_metodo:M,p_tramo:T.nombre,p_monto:monto(M),p_origen:location.search.slice(0,300)||null})}).then(x=>x.json()); }catch(err){}
   if(r&&r.ok){
-    try{ fbq('track','Lead',{value:monto(M),currency:'ARS',content_name:'Instructorado Yoga Esencial 2027',content_ids:['yogaesencial']}); fbq('track','Purchase',{value:monto(M),currency:'ARS',content_name:'Instructorado Yoga Esencial 2027',content_ids:['yogaesencial'],content_type:'product'}); }catch(e){}
+    try{ const ud={em:d.email,ph:d.whatsapp,fn:d.nombre}; pikuEv('Lead',{value:monto(M),currency:'ARS',content_name:'Instructorado Yoga Esencial 2027',content_ids:['yogaesencial']},ud); pikuEv('Purchase',{value:monto(M),currency:'ARS',content_name:'Instructorado Yoga Esencial 2027',content_ids:['yogaesencial'],content_type:'product'},ud); }catch(e){}
     const met=M==='transferencia'?'por transferencia':M==='mp3'?'en 3 cuotas con Mercado Pago':'en 6 cuotas con Mercado Pago';
     const txt='Hola Piku! Soy '+d.nombre.trim()+'. Me inscribí al Instructorado Yoga Esencial 2027 y pagué '+met+'. Te mando el comprobante.';
     $('okWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
