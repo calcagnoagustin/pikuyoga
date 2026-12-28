@@ -366,17 +366,19 @@ a{color:inherit}
 
 <div class="paso" style="margin-top:6px"><h2>1 · Elegí cómo pagar</h2>
 <div class="opc" role="radiogroup">
-  <button class="op on" data-m="transferencia" role="radio" aria-checked="true"><span class="rd"></span><span class="t"><b>Pago adelantado por transferencia</b><small>Un solo pago, con descuento</small></span><span class="m" id="mT"></span></button>
-  <button class="op" data-m="mp3" role="radio" aria-checked="false"><span class="rd"></span><span class="t"><b>Tarjeta en cuotas</b><small>Por Mercado Pago · el costo de las cuotas lo asume quien paga</small></span><span class="m" id="m3"></span></button>
+  <button class="op on" data-m="transferencia" role="radio" aria-checked="true"><span class="rd"></span><span class="t"><b>Pago adelantado por transferencia</b><small>Incluye los 6 meses de cursada · un solo pago, con descuento</small></span><span class="m" id="mT"></span></button>
+  <button class="op" data-m="mensual" role="radio" aria-checked="false"><span class="rd"></span><span class="t"><b>Pago mensual por transferencia</b><small>6 cuotas, una por mes · con el primer pago reservás tu lugar</small></span><span class="m" id="mM"></span></button>
+  <button class="op" data-m="mp3" role="radio" aria-checked="false"><span class="rd"></span><span class="t"><b>Tarjeta en cuotas</b><small>Incluye los 6 meses de cursada · por Mercado Pago, el costo de las cuotas lo asume quien paga</small></span><span class="m" id="m3"></span></button>
 </div>
-<p class="tramos-nota">¿Preferís pagar mes a mes por transferencia? Son 6 cuotas de $130.000 (total $780.000). <a href="https://wa.me/5491154641985?text=Hola%20Piku%21%20Quiero%20pagar%20el%20Instructorado%20Yoga%20Esencial%202027%20mes%20a%20mes%20por%20transferencia" target="_blank" rel="noopener">Hablá con Piku por WhatsApp</a>.</p></div>
+</div>
 
 <div class="paso" id="pPago"><h2>2 · Pagá</h2>
   <div class="caja2" id="cT">
     <div class="dato"><div><span>Alias</span><b id="dAlias"></b></div><button class="cp" data-cp="dAlias">Copiar</button></div>
     <div class="dato"><div><span>CVU</span><b id="dCbu"></b></div><button class="cp" data-cp="dCbu">Copiar</button></div>
     <div class="dato"><div><span>Titular</span><b id="dTit"></b></div></div>
-    <div class="dato"><div><span>Monto</span><b id="dMonto"></b></div></div>
+    <div class="dato"><div><span id="dMontoL">Monto</span><b id="dMonto"></b></div></div>
+    <p class="nota2" id="nMes" style="display:none;padding:0 4px 8px">Con el primer pago reservás tu lugar. Las 5 cuotas siguientes (6 de $130.000 en total, $780.000) se pagan mes a mes por transferencia; Piku te avisa las fechas.</p>
   </div>
   <div id="cMP" style="display:none">
     <a class="btn mpbtn" id="mpLink" href="#" target="_blank" rel="noopener">Pagar con Mercado Pago</a>
@@ -391,7 +393,7 @@ a{color:inherit}
   <label>Mail<input name="email" type="email" autocomplete="email" inputmode="email"></label>
   <p class="err" id="err"></p>
   <button class="btn" type="submit" id="enviar">Confirmar mi inscripción</button>
-  <p class="nota2">Piku confirma tu lugar cuando recibe el pago.</p>
+  <p class="nota2">Piku confirma tu lugar cuando recibe el pago (en el pago mensual, el primero).</p>
 </form>
 <div class="ok" id="ok"><h2>¡Ya estás adentro!</h2><p id="okTxt">Recibimos tu inscripción. Mandale el comprobante a Piku por WhatsApp y te confirma tu lugar.</p><a class="btn" id="okWa" href="#" target="_blank" rel="noopener">Mandar comprobante por WhatsApp</a></div>
 </div>
@@ -415,15 +417,15 @@ const $=id=>document.getElementById(id), fm=n=>'$'+Math.round(n).toLocaleString(
 const hoy=new Date(); let T=TRAMOS[0]; TRAMOS.forEach(x=>{ if(new Date(x.desde+'T00:00:00-03:00')<=hoy) T=x; });
 const ult=T===TRAMOS[TRAMOS.length-1];
 $('vTag').textContent='Preinscripción abierta';
-$('vHasta').textContent=T.hasta?'Vale hasta el '+T.hasta:'';
-$('mT').innerHTML=fm(T.t)+'<small class="mejor">Mejor precio</small>'; $('m3').innerHTML=fm(T.t)+'<small>en cuotas</small>';
+$('vHasta').textContent='Pago adelantado hasta el 28 de febrero';
+$('mT').innerHTML=fm(T.t)+'<small class="mejor">6 meses incluidos</small>'; $('mM').innerHTML=fm(130000)+'<small>x 6 meses</small>'; $('m3').innerHTML=fm(T.t)+'<small>6 meses incluidos</small>';
 const pend='a confirmar'; $('dAlias').textContent=TRANSF.alias||pend; $('dCbu').textContent=TRANSF.cbu||pend; $('dTit').textContent=TRANSF.titular||pend;
 let M='transferencia';
-const monto=m=>T.t;
+const monto=m=>m==='mensual'?130000:T.t;
 function pintar(){
   document.querySelectorAll('.op').forEach(b=>{ const on=b.dataset.m===M; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
-  const tr=M==='transferencia'; $('cT').style.display=tr?'':'none'; $('cMP').style.display=tr?'none':'';
-  $('dMonto').textContent=fm(T.t);
+  const tr=M==='transferencia'||M==='mensual'; $('nMes').style.display=M==='mensual'?'':'none'; $('dMontoL').textContent=M==='mensual'?'Primera cuota (reserva tu lugar)':'Monto'; $('cT').style.display=tr?'':'none'; $('cMP').style.display=tr?'none':'';
+  $('dMonto').textContent=fm(monto(M));
   const link=T.mp3, a=$('mpLink');
   if(link){ a.href=link; a.style.opacity=''; a.style.pointerEvents=''; a.textContent='Pagar '+fm(T.t)+' con tarjeta en cuotas (Mercado Pago)'; $('mpNota').textContent='Se abre Mercado Pago. Cuando termines, volvé a esta página y completá tus datos.'; }
   else { a.removeAttribute('href'); a.style.opacity='.5'; a.style.pointerEvents='none'; a.textContent='Pago con Mercado Pago'; $('mpNota').textContent='El link de pago está en preparación. Completá tus datos y Piku te lo manda por WhatsApp.'; }
@@ -438,13 +440,13 @@ $('f').addEventListener('submit',async e=>{
   e.preventDefault(); const d=Object.fromEntries(new FormData($('f'))); $('err').textContent='';
   if(!d.nombre.trim()||(!d.whatsapp.trim()&&!d.email.trim())){ $('err').textContent='Completá tu nombre y un WhatsApp o mail.'; return; }
   const b=$('enviar'); b.disabled=true; b.textContent='Enviando…';
-  let r=null; try{ r=await fetch(SB,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_nombre:d.nombre,p_email:d.email,p_whatsapp:d.whatsapp,p_metodo:M,p_tramo:T.nombre,p_monto:monto(M),p_origen:location.search.slice(0,300)||null})}).then(x=>x.json()); }catch(err){}
+  let r=null; try{ r=await fetch(SB,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_nombre:d.nombre,p_email:d.email,p_whatsapp:d.whatsapp,p_metodo:M==='mensual'?'transferencia':M,p_tramo:M==='mensual'?'pago mensual':T.nombre,p_monto:monto(M),p_origen:location.search.slice(0,300)||null})}).then(x=>x.json()); }catch(err){}
   if(r&&r.ok){
     try{ const ud={em:d.email,ph:d.whatsapp,fn:d.nombre}; pikuEv('Lead',{value:monto(M),currency:'ARS',content_name:'Instructorado Yoga Esencial 2027',content_ids:['yogaesencial']},ud); pikuEv('Purchase',{value:monto(M),currency:'ARS',content_name:'Instructorado Yoga Esencial 2027',content_ids:['yogaesencial'],content_type:'product'},ud); }catch(e){}
-    const met=M==='transferencia'?'por transferencia':'con tarjeta en cuotas por Mercado Pago';
+    const met=M==='mensual'?'la primera cuota del pago mensual por transferencia':M==='transferencia'?'por transferencia':'con tarjeta en cuotas por Mercado Pago';
     const txt='Hola Piku! Soy '+d.nombre.trim()+'. Me inscribí al Instructorado Yoga Esencial 2027 y pagué '+met+'. Te mando el comprobante.';
     $('okWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
-    if(M!=='transferencia' && !T.mp3){ $('okTxt').textContent='Recibimos tu inscripción. Escribile a Piku por WhatsApp y te manda el link de pago.'; $('okWa').textContent='Escribirle a Piku'; $('okWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola Piku! Soy '+d.nombre.trim()+'. Me inscribí al Instructorado Yoga Esencial 2027 y quiero pagar '+met+'.'); }
+    if(M==='mp3' && !T.mp3){ $('okTxt').textContent='Recibimos tu inscripción. Escribile a Piku por WhatsApp y te manda el link de pago.'; $('okWa').textContent='Escribirle a Piku'; $('okWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola Piku! Soy '+d.nombre.trim()+'. Me inscribí al Instructorado Yoga Esencial 2027 y quiero pagar '+met+'.'); }
     $('f').style.display='none'; $('ok').style.display='block'; $('ok').scrollIntoView({behavior:'smooth',block:'center'});
   } else { b.disabled=false; b.textContent='Confirmar mi inscripción'; $('err').textContent=(r&&r.error)||'No se pudo enviar. Probá de nuevo o escribile a Piku por WhatsApp.'; }
 });
